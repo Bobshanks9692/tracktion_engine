@@ -178,7 +178,7 @@ struct PluginScanChildProcess  : public juce::ChildProcessWorker,
 {
     PluginScanChildProcess()
     {
-        pluginFormatManager.addDefaultFormats();
+        juce::addHeadlessDefaultFormatsToManager (pluginFormatManager);
     }
 
     void handleConnectionMade() override {}

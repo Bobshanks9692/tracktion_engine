@@ -955,10 +955,12 @@ void ExternalPlugin::trackPropertiesChanged()
     {
         if (pluginRef == nullptr)
             return;
+        
+        
 
         if (auto t = getOwnerTrack(); t != nullptr)
             if (auto pi = getAudioPluginInstance())
-                pi->updateTrackProperties ({ t->getName(), t->getColour() });
+                pi->updateTrackProperties ({ t->getName(), t->getColour().getARGB() });
     });
 }
 
@@ -1588,11 +1590,23 @@ bool ExternalPlugin::hasNameForMidiNoteNumber (int note, int midiChannel, juce::
     {
         if (auto pi = getAudioPluginInstance())
         {
-            if (auto n = pi->getNameForMidiNoteNumber (note, midiChannel))
+            auto getNoteName = [] (auto* plugin, int noteNumber, int channel)
+            {
+                if constexpr (requires { plugin->getNameForMidiNoteNumber (0, 0); })
+                    return plugin->getNameForMidiNoteNumber (noteNumber, channel);
+                else
+                    return std::optional<juce::String> {};
+            };
+
+            if (auto n = getNoteName (pi, note, midiChannel))
             {
                 name = *n;
                 return true;
             }
+
+            juce::ignoreUnused (midiChannel);
+            name = juce::MidiMessage::getMidiNoteName (note, true, true, 3);
+            return true;
         }
     }
     return false;

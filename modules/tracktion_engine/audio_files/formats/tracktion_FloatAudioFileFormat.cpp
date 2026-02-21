@@ -327,6 +327,20 @@ juce::MemoryMappedAudioFormatReader* FloatAudioFormat::createMemoryMappedReader 
     return {};
 }
 
+#if JUCE_MAJOR_VERSION >= 8
+std::unique_ptr<juce::AudioFormatWriter> FloatAudioFormat::createWriterFor (std::unique_ptr<juce::OutputStream>& streamToWriteTo,
+                                                                            const juce::AudioFormatWriterOptions& options)
+{
+    if (streamToWriteTo == nullptr)
+        return {};
+
+    auto writer = std::make_unique<FloatAudioFormatWriter>(streamToWriteTo.get(),
+                                                           options.getSampleRate(),
+                                                           static_cast<unsigned int>(options.getNumChannels()));
+    streamToWriteTo.release();
+    return writer;
+}
+#else
 juce::AudioFormatWriter* FloatAudioFormat::createWriterFor (juce::OutputStream* out,
                                                             double sampleRate,
                                                             unsigned int numChannels,
@@ -336,5 +350,6 @@ juce::AudioFormatWriter* FloatAudioFormat::createWriterFor (juce::OutputStream* 
 {
     return new FloatAudioFormatWriter (out, sampleRate, numChannels);
 }
+#endif
 
 }} // namespace tracktion { inline namespace engine

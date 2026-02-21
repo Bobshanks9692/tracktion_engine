@@ -70,7 +70,7 @@ void PluginManager::initialise()
    #endif
 
     initialised = true;
-    pluginFormatManager.addDefaultFormats();
+    juce::addHeadlessDefaultFormatsToManager (pluginFormatManager);
 
     if (auto patchFormat = createCmajorPatchPluginFormat (engine))
         pluginFormatManager.addFormat (patchFormat.release());

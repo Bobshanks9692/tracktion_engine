@@ -37,10 +37,15 @@ public:
     juce::MemoryMappedAudioFormatReader* createMemoryMappedReader (const juce::File&) override;
 
     using juce::AudioFormat::createWriterFor;
+#if JUCE_MAJOR_VERSION >= 8
+    std::unique_ptr<juce::AudioFormatWriter> createWriterFor (std::unique_ptr<juce::OutputStream>& streamToWriteTo,
+                                                              const juce::AudioFormatWriterOptions& options) override;
+#else
     juce::AudioFormatWriter* createWriterFor (juce::OutputStream*, double sampleRate,
                                               unsigned int numChannels, int bitsPerSample,
                                               const juce::StringPairArray& metadataValues,
                                               int qualityOptionIndex) override;
+#endif
 };
 
 }} // namespace tracktion { inline namespace engine
