@@ -46,7 +46,7 @@ This feature also allows temporary adjustment of the tempo, speeding up or slowi
 
 If you use the `AudioClipBase::setUsesProxy (false)` mode to enable real-time time-stretching for audio clips, you can use the `AudioClipBase::setResamplingQuality` function to use higher quality sinc-based sample rate conversion. This produces less aliasing artefacts at the cost of some CPU cycles.
 
-The are several options: *lagrange* (the old and now default mode), *sincFast*, *sincMedium* and *sincBest*.
+The are several options: _lagrange_ (the old and now default mode), _sincFast_, _sincMedium_ and _sincBest_.
 
 ## New MIDI playback mode
 
@@ -57,4 +57,5 @@ There's a new MIDI playback mode which is enabled by calling `MidiClip::setUsesP
 This class has been replaced by the more optimised and `tempo::Sequence::Position`. You can still create one from a `TempoSequence` using the `createPosition (tempoSquence)` function.
 
 ## TempoSequence API changes
+
 The API of TempoSequence has changed slightly to make better use of the new time primitives. Updating to the new API should be simple.

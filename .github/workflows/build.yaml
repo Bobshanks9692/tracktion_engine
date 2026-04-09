@@ -1,7 +1,7 @@
 name: Build
 on:
   schedule:
-    - cron: '* 0 * * *'
+    - cron: "* 0 * * *"
   push:
   workflow_dispatch:
 
@@ -10,9 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        build_config: [ Debug, Release ]
-        name: [ linux, macOS, windows ]
-        target: [ DemoRunner, TestRunner, Benchmarks, EngineInPluginDemo_common ]
+        build_config: [Debug, Release]
+        name: [linux, macOS, windows]
+        target: [DemoRunner, TestRunner, Benchmarks, EngineInPluginDemo_common]
         include:
           - name: linux
             os: ubuntu-latest

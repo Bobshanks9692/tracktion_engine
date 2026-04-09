@@ -2,7 +2,7 @@
 
 I'd like anyone to feel able to use this library code without worrying about the legal implications, so it's released under the permissive ISC license:
 
-----
+---
 
 **Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.**
 
@@ -10,6 +10,6 @@ I'd like anyone to feel able to use this library code without worrying about the
 
 https://en.wikipedia.org/wiki/ISC_license
 
-----
+---
 
 Note that if you use the `choc::ui::WebView` class on Windows, it embeds some Microsoft redistributable code which has its own (permissive) license that you should be aware of. See inside the file `choc_WebView.h` for more details.

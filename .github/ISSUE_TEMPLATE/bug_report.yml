@@ -36,7 +36,7 @@ body:
                 : juce::UnitTest ("TestClass", "tracktion_engine")
             {
             }
-        
+
             void runTest() override
             {
                 // Group tests in to sections with beginTest
@@ -48,10 +48,10 @@ body:
                 }
             }
         };
-        
+
         // Creates an instance of the test so you can run it
         static TestClassName testClassName;
-        
+
         // Call this from your applications
         inline void runTest()
         {

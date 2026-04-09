@@ -8,14 +8,14 @@ I got tired of re-implementing many of the same little helper classes and functi
 
 So with that goal in mind, the rules for everything in CHOC are:
 
- - It's strictly header-only. Just `#include` the file you want, and you're done. Nothing needs adding to your build system to use any of this stuff.
- - It's all permissively ISC licensed. It should pass silently under the noses of even the most zealous legal teams.
- - Each file is as self-contained as possible. If you only need a couple of these classes, you should be able to cherry-pick at most a few CHOC headers into your project and not need to drag the whole repo along.
- - Clean, consistent, concise, modern C++. Not too simple. Not too over-generic or fancy. Easy to skim-read and find what you're looking for. Self-documenting where possible, with decent comments.
+- It's strictly header-only. Just `#include` the file you want, and you're done. Nothing needs adding to your build system to use any of this stuff.
+- It's all permissively ISC licensed. It should pass silently under the noses of even the most zealous legal teams.
+- Each file is as self-contained as possible. If you only need a couple of these classes, you should be able to cherry-pick at most a few CHOC headers into your project and not need to drag the whole repo along.
+- Clean, consistent, concise, modern C++. Not too simple. Not too over-generic or fancy. Easy to skim-read and find what you're looking for. Self-documenting where possible, with decent comments.
 
 Basically CHOC is aimed at people (like me) who just want to use some decent library code without also spending their afternoon fighting CMake or looking up the right compiler flags to make the dratted thing work.
 
------------------------------------------------------------------------
+---
 
 ### Highlights
 
@@ -70,7 +70,7 @@ The library is getting quite big now! Some of its many delights include:
 - A [timer class](./gui/choc_MessageLoop.h) for cross-platform message loop timer callbacks.
 - The world's most hassle-free single-header [WebView](./gui/choc_WebView.h) class!
 
-  This lets you create an embedded browser view (either as a desktop window or added to an existing window), and interact with it by invoking javascript code and binding callback C++ functions to be called by javascript. Something that makes this particularly special compared to other web-view libraries is that on Windows, it provides the modern Edge browser without you needing to install extra SDKs to compile it, and without any need to link or redistribute the Microsoft loader DLLs - it's literally a *dependency-free single-header Edge implementation*. (Internally, some absolutely hideous shenanegans are involved to make this possible!)
+  This lets you create an embedded browser view (either as a desktop window or added to an existing window), and interact with it by invoking javascript code and binding callback C++ functions to be called by javascript. Something that makes this particularly special compared to other web-view libraries is that on Windows, it provides the modern Edge browser without you needing to install extra SDKs to compile it, and without any need to link or redistribute the Microsoft loader DLLs - it's literally a _dependency-free single-header Edge implementation_. (Internally, some absolutely hideous shenanegans are involved to make this possible!)
 
   To try it out, if you compile the choc/tests project and run it with the command-line arg "webview", it pops up an example page and shows how to do some event-handling.
 
@@ -99,13 +99,10 @@ The library is getting quite big now! Some of its many delights include:
 - A range of atomic FIFOs, and a handy [variable size object FIFO](./containers/choc_VariableSizeFIFO.h) for handling queues of heterogenous objects without locking.
 - A lock-free [dirty list](./containers/choc_DirtyList.h) for efficiently queueing up objects that need some attention.
 
-
------------------------------------------------------------------------
+---
 
 Hopefully some people will find some of these things useful! If you like it, please tell your friends! If you think you're up to contributing, that's great, but be aware that anything other than an utterly immaculate pull request will be given short shrift :)
 
 -- Jules
 
-
-
-[^1]: ...or maybe "*Clean* Header-Only Classes" ...or "*Cuddly* Header-Only Classes"... It's just a backronym, so feel free to pick whatever C-word feels right to you. I may change the word occasionally on a whim, just to cause annoying diffs in the codebase.
+[^1]: ...or maybe "_Clean_ Header-Only Classes" ...or "_Cuddly_ Header-Only Classes"... It's just a backronym, so feel free to pick whatever C-word feels right to you. I may change the word occasionally on a whim, just to cause annoying diffs in the codebase.
